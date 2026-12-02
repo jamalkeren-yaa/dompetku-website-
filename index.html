@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>DompetKu — Pengatur Keuangan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">D</div><div><b>DompetKu</b><small>Personal Finance</small></div></div>
+      <nav>
+        <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a class="nav-link" href="#transactions">↕ <span>Transaksi</span></a>
+        <a class="nav-link" href="#bills">▤ <span>Tagihan</span></a>
+        <a class="nav-link" href="#savings">♡ <span>Tabungan</span></a>
+      </nav>
+      <div class="sidebar-note"><span class="dot"></span> Data tersimpan di perangkat ini</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">PERSONAL FINANCE</p><h1>Dashboard keuangan</h1><p class="muted">Pantau uang masuk, uang keluar, dan target masa depanmu.</p></div>
+        <div class="top-actions"><span class="month-label" id="currentMonth"></span><button class="primary" id="openTransaction">＋ Tambah transaksi</button></div>
+      </header>
+
+      <section id="dashboard">
+        <div class="hero-card">
+          <div><p class="hero-label">SISA UANG BERSIH</p><h2 id="balance">Rp0</h2><p class="hero-sub">Total pemasukan dikurangi pengeluaran dan alokasi tabungan</p></div>
+          <div class="hero-mark">↗</div>
+        </div>
+        <div class="summary-grid">
+          <article class="summary-card"><div class="summary-top"><span>Uang masuk</span><span class="summary-icon green">↙</span></div><strong id="income">Rp0</strong><small>Bulan ini</small></article>
+          <article class="summary-card"><div class="summary-top"><span>Uang keluar</span><span class="summary-icon red">↗</span></div><strong id="expense">Rp0</strong><small>Bulan ini</small></article>
+          <article class="summary-card"><div class="summary-top"><span>Tabungan nikah</span><span class="summary-icon purple">♡</span></div><strong id="weddingTotal">Rp0</strong><small>Dana terkumpul</small></article>
+          <article class="summary-card"><div class="summary-top"><span>Tagihan belum dibayar</span><span class="summary-icon orange">▤</span></div><strong id="unpaidTotal">Rp0</strong><small id="unpaidCount">0 tagihan</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><h3>Ringkasan arus kas</h3><p class="muted">Perbandingan uang masuk dan keluar bulan ini</p></div><span class="tag">Bulanan</span></div>
+            <div class="chart-legend"><span><i class="legend-dot income-dot"></i>Masuk</span><span><i class="legend-dot expense-dot"></i>Keluar</span></div>
+            <div class="chart" id="cashflowChart"><div class="empty-state">Belum ada transaksi bulan ini.</div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><h3>Anggaran bulanan</h3><p class="muted">Rencana pembagian gaji</p></div><button class="text-button" id="editBudget">Atur gaji</button></div>
+            <div class="salary-row"><span>Gaji bulanan</span><b id="salaryText">Rp5.000.000</b></div>
+            <div class="budget-item"><div><span>Kebutuhan & tagihan</span><b>50%</b></div><div class="progress"><i style="width:50%"></i></div><small id="needsBudget">Rp2.500.000</small></div>
+            <div class="budget-item blue"><div><span>Keinginan</span><b>30%</b></div><div class="progress"><i style="width:30%"></i></div><small id="wantsBudget">Rp1.500.000</small></div>
+            <div class="budget-item purple"><div><span>Tabungan & investasi</span><b>20%</b></div><div class="progress"><i style="width:20%"></i></div><small id="savingsBudget">Rp1.000.000</small></div>
+            <p class="hint">Anggaran adalah panduan. Sesuaikan persentase bila cicilan dan kebutuhan wajib melebihi alokasi.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel section-panel" id="bills">
+        <div class="panel-heading"><div><h3>Tagihan rutin</h3><p class="muted">Tandai lunas saat tagihan sudah dibayar.</p></div><button class="secondary" id="addBill">＋ Tambah tagihan</button></div>
+        <div class="bill-list" id="billList"></div>
+      </section>
+
+      <section class="content-grid lower-grid">
+        <section class="panel" id="savings">
+          <div class="panel-heading"><div><h3>Target tabungan nikahan</h3><p class="muted">Sedikit demi sedikit menuju hari spesial.</p></div><span class="heart">♡</span></div>
+          <div class="goal-amount"><strong id="goalSaved">Rp0</strong><span id="goalTarget">dari Rp30.000.000</span></div>
+          <div class="progress goal-progress"><i id="goalProgress" style="width:0%"></i></div>
+          <div class="goal-meta"><span id="goalPercent">0% tercapai</span><button class="text-button" id="editGoal">Ubah target</button></div>
+          <button class="primary full" id="addWedding">＋ Tambah tabungan nikah</button>
+        </section>
+        <section class="panel" id="transactions">
+          <div class="panel-heading"><div><h3>Transaksi terakhir</h3><p class="muted">Catatan uang masuk dan keluar.</p></div><button class="text-button" id="exportCsv">Unduh CSV</button></div>
+          <div class="transaction-list" id="transactionList"><div class="empty-state">Belum ada transaksi. Tambahkan transaksi pertamamu.</div></div>
+        </section>
+      </section>
+      <footer>DompetKu · Dibuat untuk membantu mengatur keuangan pribadi. Data hanya disimpan di browser perangkat ini.</footer>
+    </main>
+  </div>
+
+  <dialog id="transactionDialog">
+    <form id="transactionForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">CATAT KEUANGAN</p><h2>Tambah transaksi</h2></div><button type="button" class="close" data-close="transactionDialog">×</button></div>
+      <label>Jenis transaksi<select id="txType"><option value="income">Uang masuk</option><option value="expense">Uang keluar</option><option value="saving">Setor tabungan</option></select></label>
+      <label>Deskripsi<input id="txDescription" required placeholder="Contoh: Gaji bulanan"></label>
+      <label>Kategori<select id="txCategory"><option>Gaji</option><option>Kebutuhan hidup</option><option>Tabungan Nikah</option><option>UKT Kuliah</option><option>Kredit HP</option><option>Kredit Motor</option><option>Transportasi</option><option>Hiburan</option><option>Lainnya</option></select></label>
+      <label>Jumlah (Rp)<input id="txAmount" type="number" min="1" required placeholder="500000"></label>
+      <label>Tanggal<input id="txDate" type="date" required></label>
+      <button class="primary full" type="submit">Simpan transaksi</button>
+    </form>
+  </dialog>
+
+  <dialog id="simpleDialog">
+    <form id="simpleForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow" id="simpleEyebrow">PENGATURAN</p><h2 id="simpleTitle">Atur data</h2></div><button type="button" class="close" data-close="simpleDialog">×</button></div>
+      <div id="simpleFields"></div>
+      <button class="primary full" type="submit">Simpan</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
